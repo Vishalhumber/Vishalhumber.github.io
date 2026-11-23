@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>Role Checker — thoughtful job applications</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202821;
+      --muted: #6d776e;
+      --paper: #f5f6f3;
+      --surface: #fff;
+      --line: #e4e8e1;
+      --green: #245c43;
+      --green-dark: #194733;
+      --green-soft: #eaf2eb;
+      --gold: #b47b28;
+      --gold-soft: #fbf3e5;
+      --shadow: 0 16px 48px rgba(34, 49, 37, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(28px, calc((100vw - 1200px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.82);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 750; letter-spacing: -.5px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+    }
+    .privacy { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    .privacy svg { width: 15px; color: var(--green); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 55px 28px 72px; }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .eyebrow { margin: 0 0 12px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 54px); font-weight: 500; letter-spacing: -1.8px; line-height: 1.05; }
+    .hero-copy { max-width: 540px; margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .demo-badge { flex: 0 0 auto; padding: 9px 12px; border: 1px solid #e8dfce; border-radius: 99px; background: #fffaf0; color: #82612e; font-size: 11px; font-weight: 700; }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 20px; align-items: start; }
+    .panel { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+    .panel-title { display: flex; align-items: center; gap: 11px; }
+    .step { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 800; }
+    h2 { margin: 0; font-size: 15px; font-weight: 750; letter-spacing: -.2px; }
+    .panel-content { padding: 22px; }
+    .field { margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+    .label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    label, .field-label { font-size: 12px; font-weight: 700; }
+    .field-hint, .counter { color: #899189; font-size: 11px; }
+    input, textarea {
+      display: block;
+      width: 100%;
+      border: 1px solid #dfe4dc;
+      border-radius: 9px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input { height: 42px; padding: 0 12px; font-size: 13px; }
+    textarea { min-height: 136px; padding: 12px; resize: vertical; font-size: 12px; line-height: 1.65; }
+    [hidden] { display: none !important; }
+    input:focus, textarea:focus { border-color: #75a289; box-shadow: 0 0 0 3px rgba(48, 113, 77, .1); }
+    .resume-input { min-height: 188px; }
+    .job-input { min-height: 180px; }
+    .two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sample-link { padding: 0; border: 0; background: transparent; color: var(--green); font-size: 11px; font-weight: 700; }
+    .primary-btn, .secondary-btn, .ghost-btn, .continue-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 15px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 750;
+      transition: background .15s, transform .15s, border-color .15s;
+    }
+    .primary-btn, .continue-btn { border: 1px solid var(--green); background: var(--green); color: white; }
+    .primary-btn:hover, .continue-btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--green-dark); }
+    .primary-btn { width: 100%; margin-top: 20px; }
+    .secondary-btn, .ghost-btn { border: 1px solid var(--line); background: #fff; color: #566157; }
+    .secondary-btn:hover, .ghost-btn:hover { border-color: #bac8bc; background: #f8faf7; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #9dc5a9; outline-offset: 3px; }
+    .primary-btn svg, .secondary-btn svg, .ghost-btn svg, .continue-btn svg { width: 15px; height: 15px; }
+    .fine-print { margin: 11px 0 0; color: #929991; font-size: 10px; line-height: 1.6; text-align: center; }
+
+    .analysis { display: none; padding: 16px; border-bottom: 1px solid var(--line); background: #fafbf9; }
+    .analysis.visible { display: block; }
+    .analysis-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .score-label { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .score { color: var(--green); font-size: 21px; font-weight: 800; letter-spacing: -.6px; }
+    .progress { height: 5px; margin: 10px 0 14px; overflow: hidden; border-radius: 9px; background: #e9eee7; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #4a8a62; transition: width .3s ease; }
+    .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .skill-heading { margin: 0 0 7px; color: var(--muted); font-size: 10px; font-weight: 750; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip { padding: 5px 7px; border: 1px solid #dce8dd; border-radius: 6px; background: #f0f6f0; color: #416448; font-size: 10px; }
+    .chip.missing { border-color: #eee3d1; background: #fbf5eb; color: #8d6a36; }
+    .empty-skills { color: #929991; font-size: 10px; }
+
+    .drafts-header { padding: 15px 20px 0; }
+    .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); }
+    .tab {
+      position: relative;
+      padding: 4px 0 13px;
+      border: 0;
+      background: transparent;
+      color: #899189;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tab.active { color: var(--green); }
+    .tab.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--green); content: ""; }
+    .draft-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px 10px; }
+    .draft-title { color: #556057; font-size: 11px; font-weight: 700; }
+    .toolbar-actions { display: flex; gap: 7px; }
+    .ghost-btn { min-height: 30px; padding: 0 9px; font-size: 10px; }
+    .ghost-btn svg { width: 13px; height: 13px; }
+    .draft-area { min-height: 360px; margin: 0 20px; border-color: #e5e9e3; background: #fdfefd; font-size: 12px; line-height: 1.8; }
+    .empty-state { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; color: #879087; text-align: center; }
+    .empty-icon { display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fafbf9; color: var(--green); }
+    .empty-icon svg { width: 20px; }
+    .empty-state strong { margin-bottom: 6px; color: #414b42; font-size: 13px; }
+    .empty-state span { max-width: 240px; font-size: 11px; line-height: 1.6; }
+    .draft-note { display: flex; align-items: flex-start; gap: 8px; margin: 12px 20px 0; padding: 10px; border-radius: 8px; background: var(--gold-soft); color: #7d663d; font-size: 10px; line-height: 1.6; }
+    .draft-note svg { flex: 0 0 14px; width: 14px; margin-top: 1px; }
+    .review { margin: 16px 20px 20px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .review-check { display: flex; align-items: flex-start; gap: 10px; color: #576157; font-size: 11px; line-height: 1.6; cursor: pointer; }
+    .review-check input { flex: 0 0 15px; width: 15px; height: 15px; margin: 1px 0 0; accent-color: var(--green); }
+    .continue-btn { width: 100%; margin-top: 14px; }
+    .continue-btn:disabled { border-color: #e0e4df; background: #e9ece8; color: #8a928b; cursor: not-allowed; }
+    .submit-note { margin: 9px 0 0; color: #929991; font-size: 10px; line-height: 1.6; text-align: center; }
+    .status { min-height: 16px; margin: 8px 0 0; color: var(--green); font-size: 11px; text-align: center; }
+    .status.error { color: #a74d3e; }
+    .footer-note { margin-top: 22px; color: #929991; font-size: 10px; line-height: 1.7; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 850px) {
+      main { padding-top: 40px; }
+      .workspace { grid-template-columns: 1fr; }
+      .hero { align-items: flex-start; flex-direction: column; }
+      .demo-badge { order: -1; }
+    }
+    @media (max-width: 520px) {
+      .topbar { height: 60px; padding: 0 18px; }
+      main { padding: 30px 16px 48px; }
+      .privacy { max-width: 150px; font-size: 10px; }
+      .panel-content { padding: 18px; }
+      .panel-header { padding: 17px 18px; }
+      .two-fields { grid-template-columns: 1fr; gap: 0; }
+      .skill-groups { grid-template-columns: 1fr; }
+      .draft-area, .empty-state { min-height: 320px; }
+      .draft-area { margin-right: 14px; margin-left: 14px; }
+      .drafts-header, .draft-toolbar { padding-right: 14px; padding-left: 14px; }
+      .draft-note { margin-right: 14px; margin-left: 14px; }
+      .review { margin-right: 14px; margin-left: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">r.</span> RoleReady</div>
+    <div class="privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+      Your drafts stay in this browser
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A more thoughtful way to apply</p>
+        <h1 id="page-title">Make every application<br>feel like your best one.</h1>
+        <p class="hero-copy">Bring a job posting and your resume. Get a focused, editable resume draft and a personal cover letter—then review everything before you head to the employer.</p>
+      </div>
+      <span class="demo-badge">Sample profile loaded · replace before use</span>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="details-title">
+        <div class="panel-header">
+          <div class="panel-title"><span class="step">01</span><h2 id="details-title">Add your details</h2></div>
+          <button class="sample-link" id="clearSample" type="button">Clear sample</button>
+        </div>
+        <div class="panel-content">
+          <div class="field">
+            <div class="label-row"><label for="resume">Your current resume</label><span class="field-hint">Paste plain text</span></div>
+            <textarea class="resume-input" id="resume" spellcheck="true" aria-describedby="resumeHint"></textarea>
+            <div class="label-row" style="margin:7px 0 0"><span id="resumeHint" class="field-hint">Only the text you provide is used to create draft wording.</span><span class="counter" id="resumeCount">0 characters</span></div>
+          </div>
+
+          <div class="field">
+            <div class="label-row"><label for="jobDescription">Job description</label><span class="field-hint">Paste the full posting</span></div>
+            <textarea class="job-input" id="jobDescription" spellcheck="true"></textarea>
+          </div>
+
+          <div class="two-fields">
+            <div class="field">
+              <div class="label-row"><label for="jobTitle">Role title</label></div>
+              <input id="jobTitle" type="text" autocomplete="off" placeholder="e.g. Product Designer">
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="company">Company</label></div>
+              <input id="company" type="text" autocomplete="organization" placeholder="e.g. Northstar Labs">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row"><label for="jobUrl">Job posting URL</label><span class="field-hint">Optional · opens only after review</span></div>
+            <input id="jobUrl" type="url" autocomplete="url" placeholder="https://company.com/careers/role">
+          </div>
+
+          <button class="primary-btn" id="generate" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg>
+            Prepare my drafts
+          </button>
+          <p class="fine-print">No account, uploads, or external AI service. Your text stays on this page.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="drafts-title">
+        <div class="panel-header">
+          <div class="panel-title"><span class="step">02</span><h2 id="drafts-title">Review your application</h2></div>
+          <span class="field-hint" id="draftStatus">Waiting for your details</span>
+        </div>
+
+        <div class="analysis" id="analysis" aria-live="polite">
+          <div class="analysis-top"><span class="score-label">Job keywords found in your resume</span><span class="score" id="score">—</span></div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="skill-groups">
+            <div><p class="skill-heading">Already supported by your resume</p><div class="chips" id="matchedSkills"></div></div>
+            <div><p class="skill-heading">Not found in your resume</p><div class="chips" id="missingSkills"></div></div>
+          </div>
+        </div>
+
+        <div class="drafts-header">
+          <div class="tabs" role="tablist" aria-label="Application drafts">
+            <button class="tab active" id="resumeTab" type="button" role="tab" aria-selected="true" aria-controls="draftPanel">Resume draft</button>
+            <button class="tab" id="letterTab" type="button" role="tab" aria-selected="false" aria-controls="draftPanel">Cover letter</button>
+          </div>
+        </div>
+        <div class="draft-toolbar">
+          <span class="draft-title" id="draftTitle">Tailored resume draft</span>
+          <div class="toolbar-actions">
+            <button class="ghost-btn" id="copyDraft" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+              Copy
+            </button>
+            <button class="ghost-btn" id="downloadDraft" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
+              Download
+            </button>
+          </div>
+        </div>
+        <div id="draftPanel" role="tabpanel" aria-labelledby="resumeTab">
+          <div class="empty-state" id="emptyState">
+            <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 14h6m-6 4h6"/></svg></span>
+            <strong>Your drafts will show up here</strong>
+            <span>Add your resume and a job description, then prepare drafts to see your match and review both documents.</span>
+          </div>
+          <label class="sr-only" for="draftText">Editable application draft</label>
+          <textarea class="draft-area" id="draftText" spellcheck="true" hidden></textarea>
+        </div>
+        <div class="draft-note" id="draftNote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+          Drafts reuse only phrases and evidence from your resume. Review for accuracy and add anything important that is missing—no claims are invented.
+        </div>
+        <div class="review">
+          <label class="review-check"><input id="reviewed" type="checkbox" disabled><span>I’ve reviewed and edited both drafts, checked every claim, and am ready to visit the employer’s posting.</span></label>
+          <button class="continue-btn" id="continue" type="button" disabled>
+            Continue to employer site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </button>
+          <p class="submit-note">This opens the job posting only. You stay in control of the employer’s application and final submission.</p>
+          <p class="status" id="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <p class="footer-note">RoleReady is a local drafting tool, not an application bot. No information is saved or sent anywhere by this page.</p>
+  </main>
+
+  <script>
+    (() => {
+      const sample = {
+        resume: `MAYA CHEN
+Product Designer
+
+PROFILE
+Product designer with 5 years of experience creating accessible, user-centered web and mobile products. I partner with engineering and product teams to turn research insights into useful experiences.
+
+EXPERIENCE
+Senior Product Designer | Brightside Health | 2022–Present
+Led end-to-end design for a patient scheduling experience, from user interviews and journey mapping through prototyping and usability testing.
+Built and maintained a Figma design system with reusable components, improving consistency across web and mobile.
+Partnered with product managers and engineers in an agile process to ship iterative improvements.
+
+Product Designer | Fieldnote | 2019–2022
+Conducted usability research and synthesized findings into product recommendations.
+Designed responsive interfaces and interactive prototypes for a SaaS collaboration platform.
+Worked with cross-functional teams to define requirements and measure product outcomes.
+
+SKILLS
+Figma, user research, usability testing, prototyping, accessibility, interaction design, design systems, information architecture, agile, HTML, CSS
+
+EDUCATION
+BDes, Interaction Design | Pacific Arts University`,
+        jobDescription: `Senior Product Designer
+Northstar Labs · Remote
+
+We're looking for a thoughtful product designer to help simplify complex workflows for our customers.
+
+What you'll do
+- Lead product design from discovery and user research through delivery
+- Create wireframes, prototypes, and polished user interfaces
+- Plan and facilitate usability testing; translate insights into design decisions
+- Collaborate closely with product management and engineering in an agile environment
+- Contribute to our design system and improve accessibility across our products
+
+What we're looking for
+- 4+ years of product design experience
+- Strong Figma and prototyping skills
+- Experience designing responsive web applications
+- Clear communication and a collaborative approach`,
+        title: "Senior Product Designer",
+        company: "Northstar Labs",
+        url: "https://careers.example.com/jobs/senior-product-designer"
+      };
+
+      const skillTerms = [
+        "user research", "usability testing", "design systems", "interaction design", "information architecture",
+        "product design", "product strategy", "visual design", "service design", "experience design",
+        "accessibility", "prototyping", "wireframes", "figma", "responsive design", "responsive",
+        "cross-functional", "agile", "html", "css", "javascript", "react", "typescript", "python",
+        "sql", "data analysis", "machine learning", "project management", "communication",
+        "customer success", "stakeholder management", "roadmap", "leadership", "research",
+        "testing", "design", "analytics", "collaboration", "writing", "marketing", "sales",
+        "account management", "strategy", "cloud", "aws", "azure", "security", "devops",
+        "automation", "ci/cd", "api", "figma", "sketch", "adobe", "tableau", "excel",
+        "user-centered", "user centred", "mobile", "web applications", "data visualization"
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const fields = {
+        resume: $("resume"),
+        job: $("jobDescription"),
+        title: $("jobTitle"),
+        company: $("company"),
+        url: $("jobUrl")
+      };
+      let activeDraft = "resume";
+      let drafts = { resume: "", letter: "" };
+      let generated = false;
+
+      const normalize = (text) => text.toLowerCase().replace(/[^\w+#./-]+/g, " ").replace(/\s+/g, " ").trim();
+      const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      function findSkills(jobText, resumeText) {
+        const job = normalize(jobText);
+        const resume = normalize(resumeText);
+        const inJob = [...new Set(skillTerms)].filter((term) => {
+          const value = normalize(term);
+          return new RegExp(`(^| )${escapeRegExp(value)}( |$)`, "i").test(job);
+        });
+        const matched = inJob.filter((term) => {
+          const value = normalize(term);
+          return new RegExp(`(^| )${escapeRegExp(value)}( |$)`, "i").test(resume);
+        });
+        return { matched, missing: inJob.filter((term) => !matched.includes(term)) };
+      }
+
+      function sentencesFromResume(text) {
+        return text.split(/\n+|(?<=[.!?])\s+/).map((part) => part.trim()).filter(Boolean);
+      }
+
+      function evidenceFor(skills, resumeText) {
+        const sentences = sentencesFromResume(resumeText);
+        const ranked = sentences.map((sentence, index) => {
+          const normalized = normalize(sentence);
+          const hits = skills.filter((skill) => {
+            const value = normalize(skill);
+            return new RegExp(`(^| )${escapeRegExp(value)}( |$)`, "i").test(normalized);
+          }).length;
+          return { sentence, index, hits };
+        }).filter((item) => item.hits > 0);
+        ranked.sort((a, b) => b.hits - a.hits || a.index - b.index);
+        return ranked.slice(0, 5).map((item) => item.sentence);
+      }
+
+      function titleCase(text) {
+        return text.trim().replace(/\s+/g, " ");
+      }
+
+      function buildDrafts() {
+        const resume = fields.resume.value.trim();
+        const job = fields.job.value.trim();
+        const role = titleCase(fields.title.value) || "the role";
+        const company = titleCase(fields.company.value) || "the company";
+        const { matched, missing } = findSkills(job, resume);
+        const evidence = evidenceFor(matched, resume);
+        const relevant = evidence.length
+          ? evidence.map((sentence) => `• ${sentence}`).join("\n")
+          : "No directly matching evidence was found in the resume text. Add relevant experience only if it is accurate.";
+
+        drafts.resume = `TARGETED EXPERIENCE NOTES — ${role.toUpperCase()}
+${relevant}
+
+FULL RESUME — ORIGINAL TEXT
+${resume}`;
+
+        const greeting = company === "the company" ? "Dear Hiring Team," : `Dear ${company} Hiring Team,`;
+        const opening = evidence.length
+          ? `I’m writing to express my interest in the ${role} position at ${company}. My background includes experience directly relevant to this role:`
+          : `I’m writing to express my interest in the ${role} position at ${company}. I’d welcome the opportunity to share how my experience could support your team.`;
+        const proof = evidence.length
+          ? `\n\n${evidence.slice(0, 3).map((sentence) => `• ${sentence}`).join("\n")}`
+          : "";
+        const closing = `\n\nI’m interested in bringing this experience to ${company} and would value the chance to discuss the role. Thank you for your consideration.\n\nSincerely,\n[Your name]`;
+        drafts.letter = `${greeting}\n\n${opening}${proof}${closing}`;
+
+        renderSkills(matched, missing);
+        const total = matched.length + missing.length;
+        const percentage = total ? Math.round((matched.length / total) * 100) : null;
+        $("score").textContent = percentage === null ? "N/A" : `${percentage}%`;
+        $("progressFill").style.width = percentage === null ? "0%" : `${percentage}%`;
+        $("analysis").classList.add("visible");
+        generated = true;
+        $("draftStatus").textContent = "Drafts ready to review";
+        $("emptyState").hidden = true;
+        $("draftText").hidden = false;
+        $("reviewed").disabled = false;
+        $("reviewed").checked = false;
+        $("continue").disabled = true;
+        $("draftNote").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>Drafts reuse only phrases and evidence from your resume. The keyword score is a simple text match—not an assessment of your qualifications. Review every claim and add missing details only if they’re accurate.`;
+        $("status").textContent = "";
+        setActiveDraft(activeDraft);
+      }
+
+      function renderSkills(matched, missing) {
+        const render = (id, skills, emptyText, className) => {
+          const container = $(id);
+          container.replaceChildren();
+          if (!skills.length) {
+            const empty = document.createElement("span");
+            empty.className = "empty-skills";
+            empty.textContent = emptyText;
+            container.append(empty);
+            return;
+          }
+          skills.forEach((skill) => {
+            const chip = document.createElement("span");
+            chip.className = `chip${className ? ` ${className}` : ""}`;
+            chip.textContent = skill;
+            container.append(chip);
+          });
+        };
+        render("matchedSkills", matched, "No matches detected", "");
+        render("missingSkills", missing, "No other tracked terms found", "missing");
+      }
+
+      function setActiveDraft(which) {
+        activeDraft = which;
+        const isResume = which === "resume";
+        $("resumeTab").classList.toggle("active", isResume);
+        $("letterTab").classList.toggle("active", !isResume);
+        $("resumeTab").setAttribute("aria-selected", String(isResume));
+        $("letterTab").setAttribute("aria-selected", String(!isResume));
+        $("draftPanel").setAttribute("aria-labelledby", isResume ? "resumeTab" : "letterTab");
+        $("draftTitle").textContent = isResume ? "Tailored resume draft" : "Cover letter draft";
+        $("draftText").value = generated ? drafts[which] : "";
+        $("draftText").placeholder = generated ? "" : "Prepare your drafts to edit and review them here.";
+        $("copyDraft").disabled = !generated;
+        $("downloadDraft").disabled = !generated;
+      }
+
+      $("resumeTab").addEventListener("click", () => setActiveDraft("resume"));
+      $("letterTab").addEventListener("click", () => setActiveDraft("letter"));
+      $("generate").addEventListener("click", () => {
+        if (!fields.resume.value.trim() || !fields.job.value.trim()) {
+          $("status").textContent = "Add both your resume and the job description to prepare drafts.";
+          $("status").classList.add("error");
+          return;
+        }
+        $("status").classList.remove("error");
+        buildDrafts();
+      });
+
+      $("draftText").addEventListener("input", () => {
+        drafts[activeDraft] = $("draftText").value;
+        $("reviewed").checked = false;
+        $("continue").disabled = true;
+        $("status").textContent = "Draft edited. Review it and check the confirmation when ready.";
+      });
+      $("reviewed").addEventListener("change", () => {
+        $("continue").disabled = !generated || !$("reviewed").checked;
+        $("status").textContent = $("reviewed").checked ? "Thanks. The application will still be submitted manually on the employer’s site." : "";
+      });
+      $("copyDraft").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText($("draftText").value);
+          $("status").textContent = "Draft copied to clipboard.";
+          $("status").classList.remove("error");
+        } catch (error) {
+          $("status").textContent = "Could not access the clipboard. Select and copy the draft manually.";
+          $("status").classList.add("error");
+        }
+      });
+      $("downloadDraft").addEventListener("click", () => {
+        const blob = new Blob([$("draftText").value], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = activeDraft === "resume" ? "tailored-resume-draft.txt" : "cover-letter-draft.txt";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+      $("continue").addEventListener("click", () => {
+        if (!$("reviewed").checked) return;
+        const url = fields.url.value.trim();
+        if (!url) {
+          $("status").textContent = "Add the job posting URL to continue.";
+          $("status").classList.add("error");
+          return;
+        }
+        try {
+          const parsed = new URL(url);
+          if (parsed.protocol !== "https:" && parsed.protocol !== "http:") throw new Error("Unsupported URL");
+          window.open(parsed.href, "_blank", "noopener,noreferrer");
+          $("status").classList.remove("error");
+          $("status").textContent = "Job posting opened in a new tab. Complete and submit the application there yourself.";
+        } catch (error) {
+          $("status").classList.add("error");
+          $("status").textContent = "Enter a valid http or https job posting URL.";
+        }
+      });
+
+      $("clearSample").addEventListener("click", () => {
+        Object.values(fields).forEach((field) => { field.value = ""; });
+        drafts = { resume: "", letter: "" };
+        generated = false;
+        $("analysis").classList.remove("visible");
+        $("emptyState").hidden = false;
+        $("draftText").hidden = true;
+        $("draftStatus").textContent = "Waiting for your details";
+        $("reviewed").checked = false;
+        $("reviewed").disabled = true;
+        $("continue").disabled = true;
+        $("status").textContent = "Sample cleared. Your next drafts will use only the details you enter.";
+        $("status").classList.remove("error");
+        setActiveDraft("resume");
+        updateCount();
+      });
+
+      function updateCount() {
+        const count = fields.resume.value.length;
+        $("resumeCount").textContent = `${count.toLocaleString()} character${count === 1 ? "" : "s"}`;
+      }
+      fields.resume.addEventListener("input", updateCount);
+
+      fields.resume.value = sample.resume;
+      fields.job.value = sample.jobDescription;
+      fields.title.value = sample.title;
+      fields.company.value = sample.company;
+      fields.url.value = sample.url;
+      updateCount();
+      buildDrafts();
+      $("reviewed").checked = false;
+    })();
+  </script>
+</body>
+</html>

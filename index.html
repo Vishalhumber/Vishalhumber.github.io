@@ -514,6 +514,149 @@
       gap: 8px;
     }
 
+    .about-map {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .map-card {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    .map-card .map-number {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -0.08em;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .map-card h3 { margin: 18px 0 6px; }
+    .map-card p { color: var(--muted); margin: 0; }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 12px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12.5rem;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+      opacity: 0.55;
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 12.5rem 1fr;
+      gap: 24px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(12.5rem - 7px);
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border: 3px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(121,213,255,0.5);
+    }
+    .timeline-year { color: var(--muted); font-size: 0.78rem; font-weight: 800; }
+    .timeline-org { color: var(--accent); font-weight: 800; }
+    .timeline-role { margin: 3px 0 0; font-size: 1.02rem; }
+
+    .competency-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 18px;
+    }
+    .competency-card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+    .competency-card h3 { margin-bottom: 18px; }
+    .skill-meter { margin: 12px 0; }
+    .skill-meter-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+    .skill-meter-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .skill-meter-track span {
+      display: block;
+      height: 100%;
+      width: var(--level);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .education-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+    .education-node {
+      position: relative;
+      min-height: 170px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .education-node::after {
+      content: attr(data-year);
+      position: absolute;
+      right: -8px;
+      bottom: -24px;
+      font-size: 5.2rem;
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(121,213,255,0.07);
+      letter-spacing: -0.08em;
+    }
+    .education-node .index { color: var(--accent); font-size: 0.72rem; text-transform: uppercase; }
+    .education-node h3 { margin: 12px 0 6px; }
+    .education-node p { color: var(--muted); margin: 0; }
+
+    .project-card { position: relative; overflow: hidden; }
+    .project-card::after {
+      content: attr(data-code);
+      position: absolute;
+      right: 12px;
+      bottom: -18px;
+      color: rgba(121,213,255,0.06);
+      font-size: 4.8rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
     .contact-panel {
       padding: clamp(24px, 3vw, 38px);
       background: radial-gradient(circle at top right, rgba(121,213,255,0.12), transparent 42%), var(--surface);
@@ -885,6 +1028,10 @@
       .desktop-grid { grid-template-columns: 1fr; }
       .desktop-panel { min-height: 0; }
       .info-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr 1fr; }
+      .about-map, .education-strip { grid-template-columns: 1fr 1fr; }
+      .timeline::before { left: 11.5rem; }
+      .timeline-item { grid-template-columns: 11.5rem 1fr; }
+      .timeline-item::before { left: calc(11.5rem - 7px); }
     }
 
     @media (max-width: 760px) {
@@ -923,6 +1070,14 @@
         width: 92px;
         margin-top: 2px;
       }
+      .about-map, .competency-grid, .education-strip { grid-template-columns: 1fr; }
+      .timeline::before { left: 8px; }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding-left: 28px;
+      }
+      .timeline-item::before { left: 2px; top: 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -955,7 +1110,7 @@
     <main class="desktop-content" id="main-content">
       <section class="desktop-grid">
         <article class="desktop-panel">
-          <span class="eyebrow">Education operations · IT solutions · Project execution</span>
+          <span class="eyebrow">Technology · Education · Operations</span>
           <div class="identity-row">
             <img class="identity-photo" src="images/profilepic.jpeg" alt="Vishal Kumar" />
             <div class="typing-copy" aria-label="Hi, I’m Vishal.">
@@ -963,8 +1118,8 @@
             </div>
           </div>
           <div class="typing-copy" aria-label="Education operations and technology professional with experience across public education, enterprise support, QA/QC, and project execution.">
-            <p class="desktop-lead" id="typing-lead">Education operations and technology professional solving practical problems across public education, enterprise support, and project delivery.</p>
-            <p id="typing-detail">My experience combines IT solutions, international business, QA/QC, CRM administration, troubleshooting, and service operations—turning complex requirements into reliable systems and clear processes.</p>
+            <p class="desktop-lead" id="typing-lead">Education × Technology × Operations</p>
+            <p id="typing-detail">Turning complex work into clear, dependable experiences.</p>
           </div>
 
           <div class="cta-row">
@@ -976,15 +1131,15 @@
           <div class="stats" aria-label="Quick stats">
             <div class="stat">
               <strong>500+</strong>
-              <span>professional connections across technology and education</span>
+              <span>professional connections</span>
             </div>
             <div class="stat">
-              <strong>4+ roles</strong>
-              <span>across public sector, technology, and service support</span>
+              <strong>3</strong>
+              <span>academic disciplines</span>
             </div>
             <div class="stat">
-              <strong>Service-first</strong>
-              <span>focused on process clarity, user experience, and reliability</span>
+              <strong>Service</strong>
+              <span>clear · reliable · human</span>
             </div>
           </div>
         </article>
@@ -994,35 +1149,20 @@
       <section class="section" id="about">
         <div class="section-header">
           <span class="eyebrow">About</span>
-          <h2>Engineering discipline meets practical technology.</h2>
-          <p>
-            I am an accomplished IT postgraduate focused on AI, machine learning, engineering, and education. I enjoy implementing technology that improves operational efficiency, strengthens user experiences, and turns complex work into dependable processes.
-          </p>
+          <h2>One mindset. Three disciplines.</h2>
         </div>
-
-        <div class="info-grid">
-          <article class="info-card">
-            <div class="index">01 / Education</div>
-            <h3>Engineering, IT, and business</h3>
-            <p>
-              I hold an Honours B.Tech from Rajasthan Technical University, a postgraduate diploma in International Business from IGNOU, and a postgraduate diploma in Information Technology Solutions from Humber College.
-            </p>
+        <div class="about-map">
+          <article class="map-card">
+            <div class="map-number">01</div>
+            <div><h3>Engineering</h3><p>Systems · logic · applied problem-solving</p></div>
           </article>
-
-          <article class="info-card">
-            <div class="index">02 / Professional range</div>
-            <h3>People, systems, and operations</h3>
-            <p>
-              My career spans public education, enterprise sales technology, technical support, QA/QC, project planning, CRM systems, and accessibility-focused service.
-            </p>
+          <article class="map-card">
+            <div class="map-number">02</div>
+            <div><h3>Technology</h3><p>AI · IT · CRM · support systems</p></div>
           </article>
-
-          <article class="info-card">
-            <div class="index">03 / Forward focus</div>
-            <h3>AI and practical innovation</h3>
-            <p>
-              I continue to explore AI, machine learning, education technology, virtualization, and engineering problems where data and thoughtful execution create measurable value.
-            </p>
+          <article class="map-card">
+            <div class="map-number">03</div>
+            <div><h3>Operations</h3><p>People · process · reliable delivery</p></div>
           </article>
         </div>
       </section>
@@ -1030,90 +1170,28 @@
       <section class="section" id="experience">
         <div class="section-header">
           <span class="eyebrow">Experience</span>
-          <h2>Professional journey</h2>
-          <p>
-            A career spanning public education, enterprise tools, customer support, and service operations.
-          </p>
+          <h2>Career timeline</h2>
         </div>
-
-        <div class="experience-list">
-          <article class="experience-item">
-            <div>
-              <div class="exp-company">Simcoe County District School Board</div>
-              <div class="exp-meta">August 2024 – Present<br>Simcoe, Ontario</div>
-            </div>
-            <div>
-              <h3 class="exp-role">SOFFA</h3>
-              <p>
-                Continuing to support the public education sector with a focus on operations, service delivery, and school-based needs.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Public Education</span>
-                <span class="tag">School Operations</span>
-              </div>
-            </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div><div class="timeline-year">2024 — Present</div><div class="timeline-org">SCDSB</div></div>
+            <h3 class="timeline-role">SOFFA · School operations</h3>
           </article>
-
-          <article class="experience-item">
-            <div>
-              <div class="exp-company">Simcoe County District School Board</div>
-              <div class="exp-meta">April 2022 – August 2024</div>
-            </div>
-            <div>
-              <h3 class="exp-role">Secretary / OA / SOFFA / DECE / Educator</h3>
-              <p>
-                Experience across school office administration, educational support, and service coordination within the board.
-              </p>
-            </div>
+          <article class="timeline-item">
+            <div><div class="timeline-year">2022 — 2024</div><div class="timeline-org">SCDSB</div></div>
+            <h3 class="timeline-role">Secretary · OA · SOFFA · DECE · Educator</h3>
           </article>
-
-          <article class="experience-item">
-            <div>
-              <div class="exp-company">Gartner</div>
-              <div class="exp-meta">July 2021 – December 2021</div>
-            </div>
-            <div>
-              <h3 class="exp-role">Sales Technology Specialist</h3>
-              <ul>
-                <li>Managed access rights for enterprise sales technology tools including GSP and GSPM.</li>
-                <li>Provided help-desk support, analyzed ticket trends, and improved resolution processes.</li>
-                <li>Maintained onboarding resources, cross-training documentation, and CRM data quality.</li>
-                <li>Supported IT implementations and backend integrations across sales technology workflows.</li>
-              </ul>
-            </div>
+          <article class="timeline-item">
+            <div><div class="timeline-year">2021</div><div class="timeline-org">Gartner</div></div>
+            <h3 class="timeline-role">Sales Technology Specialist · CRM · access · support</h3>
           </article>
-
-          <article class="experience-item">
-            <div>
-              <div class="exp-company">Teleperformance</div>
-              <div class="exp-meta">2019 – 2021<br>Jaipur, Rajasthan</div>
-            </div>
-            <div>
-              <h3 class="exp-role">Technical Support Specialist</h3>
-              <ul>
-                <li>Supported Norton LifeLock customers with antivirus installation, configuration, and update issues.</li>
-                <li>Diagnosed account, billing, and subscription problems through phone, email, and chat.</li>
-                <li>Documented interactions in CRM, collaborated across teams, and escalated complex cases.</li>
-              </ul>
-            </div>
+          <article class="timeline-item">
+            <div><div class="timeline-year">2019 — 2021</div><div class="timeline-org">Teleperformance</div></div>
+            <h3 class="timeline-role">Technical Support · Norton LifeLock</h3>
           </article>
-
-          <article class="experience-item">
-            <div>
-              <div class="exp-company">Quality Council of India</div>
-              <div class="exp-meta">2018 – 2019<br>New Delhi</div>
-            </div>
-            <div>
-              <h3 class="exp-role">Management Trainee</h3>
-              <p>
-                Supported project planning and implementation initiatives in the Chairman’s Office, including the School Development Index—a comprehensive assessment of 5,475 Delhi schools.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Project Planning</span>
-                <span class="tag">Data Quality</span>
-                <span class="tag">School Assessment</span>
-              </div>
-            </div>
+          <article class="timeline-item">
+            <div><div class="timeline-year">2018 — 2019</div><div class="timeline-org">Quality Council of India</div></div>
+            <h3 class="timeline-role">Management Trainee · 5,475 schools assessed</h3>
           </article>
         </div>
       </section>
@@ -1121,31 +1199,22 @@
       <section class="section" id="skills">
         <div class="section-header">
           <span class="eyebrow">Skills</span>
-          <h2>What I work with</h2>
+          <h2>Capability map</h2>
         </div>
-
-        <div class="skills-grid">
-          <article class="skill-card">
-            <h3>Core skills</h3>
-            <ul>
-              <li>Operations support</li>
-              <li>Technical troubleshooting</li>
-              <li>QA/QC and quality management</li>
-              <li>Process and project improvement</li>
-              <li>CRM administration and Salesforce</li>
-              <li>Communication and stakeholder support</li>
-            </ul>
+        <div class="competency-grid">
+          <article class="competency-card">
+            <h3>Operations</h3>
+            <div class="skill-meter"><div class="skill-meter-label"><span>Support</span><span>Expert</span></div><div class="skill-meter-track"><span style="--level:92%"></span></div></div>
+            <div class="skill-meter"><div class="skill-meter-label"><span>Troubleshooting</span><span>Strong</span></div><div class="skill-meter-track"><span style="--level:88%"></span></div></div>
+            <div class="skill-meter"><div class="skill-meter-label"><span>QA / QC</span><span>Strong</span></div><div class="skill-meter-track"><span style="--level:84%"></span></div></div>
+            <div class="skill-meter"><div class="skill-meter-label"><span>Process improvement</span><span>Strong</span></div><div class="skill-meter-track"><span style="--level:86%"></span></div></div>
           </article>
-
-          <article class="skill-card">
-            <h3>Tooling & systems</h3>
-            <ul>
-              <li>Salesforce, ServiceNow, and CRM systems</li>
-              <li>Google Workspace and Office tools</li>
-              <li>SQL, TypeScript, and agile methods</li>
-              <li>AI, machine learning, and web technologies</li>
-              <li>Documentation, onboarding, and training</li>
-            </ul>
+          <article class="competency-card">
+            <h3>Systems & tools</h3>
+            <div class="skill-meter"><div class="skill-meter-label"><span>CRM / Salesforce</span><span>Strong</span></div><div class="skill-meter-track"><span style="--level:82%"></span></div></div>
+            <div class="skill-meter"><div class="skill-meter-label"><span>ServiceNow</span><span>Working</span></div><div class="skill-meter-track"><span style="--level:76%"></span></div></div>
+            <div class="skill-meter"><div class="skill-meter-label"><span>SQL / TypeScript</span><span>Working</span></div><div class="skill-meter-track"><span style="--level:72%"></span></div></div>
+            <div class="skill-meter"><div class="skill-meter-label"><span>AI / ML</span><span>Growing</span></div><div class="skill-meter-track"><span style="--level:68%"></span></div></div>
           </article>
         </div>
       </section>
@@ -1153,29 +1222,23 @@
       <section class="section" id="education">
         <div class="section-header">
           <span class="eyebrow">Education</span>
-          <h2>Three disciplines, one problem-solving mindset</h2>
-          <p>
-            A foundation spanning engineering practice, international business, and information technology solutions.
-          </p>
+          <h2>Three learning pathways</h2>
         </div>
-
-        <div class="info-grid">
-          <article class="info-card">
+        <div class="education-strip">
+          <article class="education-node" data-year="AI">
             <div class="index">Humber College</div>
-            <h3>Postgraduate Diploma</h3>
-            <p>Information Technology Solutions, with a focus on AI and machine learning. Recognized on the Dean’s List and participated in Map the System in 2022 and 2023.</p>
+            <h3>IT Solutions</h3>
+            <p>Postgraduate · Dean’s List · AI / ML</p>
           </article>
-
-          <article class="info-card">
+          <article class="education-node" data-year="IB">
             <div class="index">IGNOU</div>
-            <h3>Postgraduate Diploma</h3>
-            <p>International Business / Trade / Commerce, completed with distinction and a focus on global studies and international business.</p>
+            <h3>International Business</h3>
+            <p>Postgraduate · Distinction · Global trade</p>
           </article>
-
-          <article class="info-card">
-            <div class="index">Rajasthan Technical University</div>
+          <article class="education-node" data-year="BE">
+            <div class="index">RTU</div>
             <h3>Bachelor of Technology</h3>
-            <p>Honours engineering degree with involvement in technical study, professional engineering networks, and applied problem solving.</p>
+            <p>Honours · Engineering · Applied practice</p>
           </article>
         </div>
       </section>
@@ -1183,35 +1246,34 @@
       <section class="section" id="projects">
         <div class="section-header">
           <span class="eyebrow">Projects</span>
-          <h2>Selected work and applied learning</h2>
+          <h2>Applied work</h2>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card">
+          <article class="project-card" data-code="VM">
             <div class="bar"></div>
-            <h3>Legacy hardware virtualization</h3>
-            <p>
-              Recreated a legacy operating environment for data-acquisition hardware using virtualization, preserving software, drivers, configurations, and dependencies for modern systems.
-            </p>
-            <span class="tag">Virtualization</span>
+            <h3>Legacy virtualization</h3>
+            <p>Preserved legacy hardware, software, and drivers.</p>
+            <span class="tag">VM · Hardware</span>
           </article>
-
-          <article class="project-card">
+          <article class="project-card" data-code="ML">
             <div class="bar"></div>
-            <h3>Crack detection with machine learning</h3>
-            <p>
-              Built a machine-learning application to detect cracks in images of roads, structures, and lumber as an applied engineering inspection tool.
-            </p>
+            <h3>Crack detection</h3>
+            <p>Roads, structures, and lumber inspection.</p>
             <span class="tag">Python · ML</span>
           </article>
-
-          <article class="project-card">
+          <article class="project-card" data-code="WEB">
             <div class="bar"></div>
-            <h3>Humber Employer Engagement Event</h3>
-            <p>
-              Built and deployed an event website in JavaScript and HTML/CSS, gathering information across teams and continuously improving the experience.
-            </p>
-            <span class="tag">Web · GitHub · Deployment</span>
+            <h3>Employer event</h3>
+            <p>Team-built event website; deployed on GitHub.</p>
+            <span class="tag">HTML · JS · GitHub</span>
+          </article>
+          <article class="project-card" data-code="AI">
+            <div class="bar"></div>
+            <h3>RoleReady</h3>
+            <p>Review-first, privacy-first application assistant.</p>
+            <span class="tag">Career · AI</span>
+            <a class="button" href="roleReady.html">Open RoleReady ↗</a>
           </article>
         </div>
       </section>
@@ -1219,10 +1281,8 @@
       <section class="section" id="contact">
         <div class="contact-panel">
           <span class="eyebrow">Contact</span>
-          <h2>Let’s build something useful.</h2>
-          <p>
-            I’m open to conversations around operations, support systems, education technology, and roles where practical thinking, communication, and reliable execution matter.
-          </p>
+          <h2>Let’s build better systems.</h2>
+          <p>Operations · Support · Education technology · Reliable execution</p>
           <div class="contact-links">
             <a class="button primary" href="mailto:Vishal.kumar181@outlook.com">Email me</a>
             <a class="button" href="https://www.linkedin.com/in/veshaltiwari/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
