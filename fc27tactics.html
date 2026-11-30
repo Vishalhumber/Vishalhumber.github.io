@@ -1,42 +1,28 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soccer Tactics FC 27</title>
 <style>
-body{margin:0;background:#101a25;color:#f5f7fa;font:1rem system-ui}main{max-width:42rem;margin:auto;padding:1rem}a{color:#a5f3cc}button,select{font:inherit;padding:.4rem}svg{display:block;width:100%;max-height:65vh;margin:1rem auto}label{display:inline-block;margin:.4rem .8rem .4rem 0}li{margin:.6rem 0}code{user-select:all}
+body{margin:0;background:#101a25;color:#f5f7fa;font:1rem system-ui}main{max-width:42rem;margin:auto;padding:1rem}a{color:#a5f3cc}select{font:inherit;padding:.4rem}svg{display:block;width:100%;max-height:65vh;margin:1rem auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #687786;vertical-align:top}
 </style>
-</head>
 <body><main>
 <a href="index.html">Back to portfolio</a>
 <h1>Soccer Tactics FC 27</h1>
 <p>Compare starting shapes for your next match.</p>
 <label>Formation <select id="formation"><option>4-3-3</option><option>4-2-3-1</option><option>3-5-2</option></select></label>
-<svg viewBox="0 0 300 420" role="img" aria-labelledby="pitch-title">
-<title id="pitch-title">4-3-3 formation, attacking upward</title>
+<svg viewBox="0 0 300 420" role="img" aria-labelledby="pitch-title"><title id="pitch-title">Formation, attacking upward</title>
 <rect width="300" height="420" rx="12" fill="#176744"/>
-<g fill="none" stroke="white" stroke-width="2"><rect x="12" y="12" width="276" height="396"/><path d="M12 210H288 M80 12V70H220V12 M80 408V350H220V408"/><circle cx="150" cy="210" r="34"/></g>
-<g id="players"></g>
-</svg>
+<g fill="none" stroke="white" stroke-width="2"><rect x="12" y="12" width="276" height="396"/><path d="M12 210H288 M80 12V70H220V12 M80 408V350H220V408"/><circle cx="150" cy="210" r="34"/></g><g id="players"></g></svg>
 <p id="tip" aria-live="polite"></p>
-<section id="share-codes" aria-labelledby="codes-heading">
-<h2 id="codes-heading">FC 27 tactics share codes</h2>
-<p>Source: <a href="https://nealguides.com/tactics/">NealGuides: Best EA FC 27 Tactics, Codes &amp; META Formations</a>. Copy a code to try it in EA FC. These codes have not been tested in-game for this portfolio.</p>
-<ul>
-<li>4-3-1-2 Attacking: <code>boz$LfLh$XPq</code></li>
-<li>4-1-2-1-2 (2) Narrow: <code>ywLckYM48uPy</code></li>
-<li>4-4-2 with two CDMs: <code>pADzzZZvz$en</code></li>
-<li>4-4-2: <code>o4Cuxuquykdm</code></li>
-<li>4-2-1-3: <code>2YS2Wgw8AyCF</code></li>
-</ul>
-<h3>Nassada 4-4-1-1 variants</h3>
-<ul>
-<li>Nassada original: <code>FJfvM7FLPByG</code></li>
-<li>NealGuides adjustment: <code>p#DTwVpvz$en</code></li>
-</ul>
-<p id="copy-status" role="status"></p>
-</section>
+<section id="share-codes"><h2>FC 27 tactics directory</h2>
+<p>Open the credited source to view and copy its codes. Third-party codes are not republished here.</p>
+<table><caption>FC 27 formations and tactics sources</caption><thead><tr><th scope="col">Formation or collection</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>4-3-1-2 Attacking; 4-1-2-1-2 Narrow; 4-4-2; 4-4-2 with two CDMs; 4-2-1-3; Nassada 4-4-1-1 and NealGuides adjustment</td><td><a href="https://nealguides.com/tactics/">NealGuides tactics</a></td></tr>
+<tr><td>Community and pro tactics by formation</td><td><a href="https://www.fut.gg/tactics/codes/">FUT.GG codes</a></td></tr>
+<tr><td>Creator and pro tactics by patch</td><td><a href="https://futfc.gg/fc-27-tactics/">FUTFC tactics</a></td></tr>
+<tr><td>Club- and national-team-inspired tactics</td><td><a href="https://www.sportsdunia.com/esports/ea-fc-27-tactics-codes">Sportsdunia guide</a></td></tr>
+</tbody></table></section>
 </main>
 <script>
 const shapes={
@@ -44,36 +30,17 @@ const shapes={
  '4-2-3-1':{rows:[['ST'],['LAM','CAM','RAM'],['CDM','CDM'],['LB','CB','CB','RB'],['GK']],tip:'Use the two holding midfielders as outlets when building from the back.'},
  '3-5-2':{rows:[['ST','ST'],['LWB','LCM','CAM','RCM','RWB'],['CB','CB','CB'],['GK']],tip:'Use the wingbacks for width and have them recover when possession is lost.'}
 };
-const select=document.getElementById('formation');
-const players=document.getElementById('players');
+const select=document.getElementById('formation'),players=document.getElementById('players');
 function marker(tag,attrs){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);return node;}
 function draw(){
- const {rows,tip}=shapes[select.value];
- players.replaceChildren();
+ const {rows,tip}=shapes[select.value];players.replaceChildren();
  rows.forEach((row,i)=>row.forEach((position,j)=>{
-  const x=300*(j+1)/(row.length+1),y=60+310*i/(rows.length-1);
-  players.append(marker('circle',{cx:x,cy:y,r:18,fill:'#e0fcff'}));
-  const text=marker('text',{x,y:y+4,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#101a25'});
-  text.textContent=position;
-  players.append(text);
+ const x=300*(j+1)/(row.length+1),y=60+310*i/(rows.length-1);
+ const text=marker('text',{x,y:y+4,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#101a25'});
+ text.textContent=position;players.append(marker('circle',{cx:x,cy:y,r:18,fill:'#e0fcff'}),text);
  }));
  document.getElementById('pitch-title').textContent=select.value+' formation, attacking upward';
  document.getElementById('tip').textContent=tip;
 }
-select.addEventListener('change',draw);
-draw();
-const statusMessage=document.getElementById('copy-status');
-for(const code of document.querySelectorAll('#share-codes code')){
- const button=document.createElement('button');
- button.type='button';
- button.textContent='Copy code';
- button.setAttribute('aria-label','Copy code for '+code.parentElement.firstChild.textContent.replace(/:.*$/,'').trim());
- button.addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(code.textContent);statusMessage.textContent='Copied '+code.textContent+'.';}
-  catch{statusMessage.textContent='Clipboard unavailable. Select and copy '+code.textContent+' manually.';}
- });
- code.after(' ',button);
-}
-</script>
-</body>
-</html>
+select.addEventListener('change',draw);draw();
+</script></body></html>
